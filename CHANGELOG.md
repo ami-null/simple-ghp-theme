@@ -4,6 +4,12 @@ Newest first. Times are local (UTC+06:00).
 
 <!-- entries -->
 
+## 2026-12-31 03:49:23 +0600
+
+**Use Jekyll 4.4 for local preview**
+
+The Gemfile now uses Jekyll 4.4 and WEBrick instead of the github-pages gem. This only affects previewing the theme itself, not sites that use it.
+
 ## 2026-12-31 03:39:59 +0600
 
 **Add gruvbox and Monokai color sets**
