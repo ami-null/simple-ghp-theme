@@ -59,6 +59,7 @@ math:
   macros:                     # optional; same macros are wired into either engine
     "\\bX": "\\mathbf{X}"
     "\\Var": "\\operatorname{Var}"
+    "\\norm": "\\lVert #1 \\rVert"   # arguments work too
 
 footer_links:                 # first footer, up to as many columns as you list — designed for three
   - title: Course

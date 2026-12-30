@@ -6,6 +6,12 @@ Newest first. Times are local (UTC+06:00).
 
 ## 2026-12-31 02:49:11 +0600
 
+**Support macros with arguments in MathJax**
+
+Macros using #1 to #9 now work in MathJax as they already did in KaTeX.
+
+## 2026-12-31 02:49:11 +0600
+
 **Keep content centered on mid-width screens**
 
 The contents list no longer touches the screen edge or pushes the content off center. The content column narrows instead.
