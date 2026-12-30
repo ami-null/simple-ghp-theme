@@ -6,6 +6,12 @@ Newest first. Times are local (UTC+06:00).
 
 ## 2026-12-31 02:49:12 +0600
 
+**Correct the sidebar cutoff in the README**
+
+Both mentions now say 1150px, matching the code.
+
+## 2026-12-31 02:49:12 +0600
+
 **Update KaTeX from 0.16.9 to 0.16.47**
 
 Moves past the version affected by CVE-2024-28243, staying on the 0.16 line.
