@@ -1,47 +1,18 @@
-{%- comment -%}
-  Sort nav_links into left, center and right groups. A link's own `align` wins
-  over header.nav_align; anything other than left or right means center.
-{%- endcomment -%}
-{%- assign nav_left = '' -%}
-{%- assign nav_center = '' -%}
-{%- assign nav_right = '' -%}
-{%- for link in site.nav_links -%}
-  {%- assign link_align = link.align | default: site.header.nav_align -%}
-  {%- capture link_html %}
-        <a class="nav-link" href="{% include link-url.html url=link.url %}">{{ link.text }}</a>
-  {%- endcapture -%}
-  {%- if link_align == 'left' -%}
-    {%- assign nav_left = nav_left | append: link_html -%}
-  {%- elsif link_align == 'right' -%}
-    {%- assign nav_right = nav_right | append: link_html -%}
-  {%- else -%}
-    {%- assign nav_center = nav_center | append: link_html -%}
-  {%- endif -%}
-{%- endfor -%}
 <header class="site-header{% if site.header.sticky == false %} site-header--static{% endif %}">
   <div class="site-header__row">
-    <div class="site-header__left{% if site.show_title == false and nav_left != '' %} site-header__left--empty{% endif %}">
+    <div class="site-header__left">
       {%- if site.show_title != false %}
       <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
       {%- endif %}
     </div>
 
-    <nav class="site-header__links" id="nav-links" aria-label="Primary">
-      {%- if nav_left != '' %}
-      <div class="nav-group nav-group--left">{{ nav_left }}
-      </div>
-      {%- endif %}
-      {%- if nav_center != '' %}
-      <div class="nav-group nav-group--center">{{ nav_center }}
-      </div>
-      {%- endif %}
-      {%- if nav_right != '' %}
-      <div class="nav-group nav-group--right">{{ nav_right }}
-      </div>
-      {%- endif %}
+    <nav class="site-header__links{% if site.header.nav_align == 'right' %} site-header__links--right{% endif %}" id="nav-links" aria-label="Primary">
+      {%- for link in site.nav_links %}
+      <a class="nav-link" href="{% include link-url.html url=link.url %}">{{ link.text }}</a>
+      {%- endfor %}
     </nav>
 
-    <div class="site-header__right{% if site.theme_toggle == false and nav_right != '' %} site-header__right--empty{% endif %}">
+    <div class="site-header__right{% if site.header.nav_align == 'right' and site.theme_toggle == false %} site-header__right--empty{% endif %}">
       {%- if site.theme_toggle != false %}
       <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark mode">
         <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">

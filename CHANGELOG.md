@@ -4,6 +4,12 @@ Newest first. Times are local (UTC+06:00).
 
 <!-- entries -->
 
+## 2026-12-31 04:21:41 +0600
+
+**Simplify topbar link alignment**
+
+Removed the align option for single links, because the site title already gives a home link on the left. header.nav_align stays and accepts center (the default) or right; the left value is gone. This replaces the setup described in the entry below.
+
 ## 2026-12-31 04:17:31 +0600
 
 **Add topbar link alignment**

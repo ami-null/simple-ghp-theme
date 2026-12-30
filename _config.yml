@@ -10,7 +10,7 @@ theme_toggle: true
 
 header:
   sticky: true       # false = scrolls away with the page instead of staying pinned
-  nav_align: center  # left | center | right; a nav_links entry can set its own `align`
+  nav_align: center  # center | right
 
 favicon: # e.g. /assets/favicon.ico
 
