@@ -23,9 +23,11 @@
 }
 
 /* header.sticky: false — scrolls away with the page instead of staying
-   pinned. */
+   pinned. `relative` rather than `static`, because the mobile menu is
+   positioned against the header. */
 .site-header--static {
-  position: static;
+  position: relative;
+  top: 0;
 }
 
 .site-header__row {
