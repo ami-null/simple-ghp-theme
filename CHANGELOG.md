@@ -4,6 +4,12 @@ Newest first. Times are local (UTC+06:00).
 
 <!-- entries -->
 
+## 2026-12-31 05:15:54 +0600
+
+**Line up the topbar with the content**
+
+With the default nav_align: center, the site title and the theme toggle now line up with the edges of the text below, instead of sitting at the far edges of the screen. The links are centered between them. If the links need more room, the row widens on both sides. nav_align: right keeps the full-width topbar, and 700px and below looks the same as before.
+
 ## 2026-12-31 05:13:52 +0600
 
 **Center topbar links on the page**

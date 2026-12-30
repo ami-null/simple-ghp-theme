@@ -97,16 +97,33 @@
   .site-header__right--empty { display: none; }
 }
 
+{% assign toc_position = site.toc.position | default: 'right' -%}
 {% unless site.header.layout == 'content' or site.header.nav_align == 'right' -%}
-/* Centered links: equal boxes on both sides keep them in the middle of the
-   page, however long the title is. With many links the boxes shrink to their
-   contents, and the links use the space that's left. */
+/* Centered links: the row is as wide as the content column, so the title and
+   the theme toggle line up with the text below. It widens evenly on both sides
+   if the links need more room. Equal boxes beside the links keep them in the
+   middle, and shrink to their contents when space is short. */
 @media (min-width: 701px) {
+  .site-header { --column-width: var(--max-width); }
+  .site-header__row {
+    width: fit-content;
+    min-width: min(100%, var(--column-width));
+    margin: 0 auto;
+    padding: 0 24px; /* same as .page-content */
+  }
   .site-header__left,
   .site-header__right { flex: 1 1 0; min-width: max-content; }
   .site-header__right { justify-content: flex-end; }
   .site-header__links { flex: 0 1 auto; }
 }
+{%- if site.toc.enabled and toc_position != 'top' %}
+
+/* Beside a side contents list the column can be narrower than max_width. Same
+   sum as the grid in toc.scss; 80px is its gaps and padding. */
+@media (min-width: 1151px) {
+  .site-header { --column-width: min(var(--max-width), 100% - 2 * var(--toc-width) - 80px); }
+}
+{%- endif %}
 
 {% endunless -%}
 {% if site.header.layout == 'content' -%}
@@ -135,7 +152,6 @@
   }
   .site-header--content .site-header__right { margin-left: auto; }
 }
-{%- assign toc_position = site.toc.position | default: 'right' %}
 {%- if site.toc.enabled and toc_position != 'top' %}
 
 /* Beside a side contents list the column can be narrower than max_width. Same
