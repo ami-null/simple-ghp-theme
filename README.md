@@ -34,6 +34,7 @@ theme_toggle: true       # false removes the light/dark toggle entirely
 header:
   sticky: true              # false = scrolls away with the page instead of staying pinned in view
   nav_align: center         # center | right; where nav_links sit in the topbar
+  layout: full              # full | content; content puts the title and nav_links right beside the content column
 
 max_width: 800px            # optional; width of the content column, e.g. 1000px for wide tables; defaults to 800px
 
@@ -108,6 +109,7 @@ copyright: "&copy; 2026 Your Name. All rights reserved."   # second footer; omit
 - **Code color sets**: each is a file in `_includes/css/syntax/`. To use your own, copy one into the same folder in your site under a new name, change the colors, and set `theme` to that name. A name with no matching file stops the build with an error. Comments are faint in `solarized`, `gruvbox` and the dark `base16.monokai`, as in the originals. The light `base16.monokai` is darkened to stay readable. Credits and licenses are in `THIRD-PARTY-NOTICES`.
 - **Topbar**: a plain full-width bar, sticky by default. `header.sticky: false` makes it scroll away with the page instead of staying pinned.
 - **Topbar link alignment**: links are centered by default. `header.nav_align: right` puts them next to the theme toggle, with the site title (a link to your home page) on the left. Below 700px the links go into the hamburger menu either way.
+- **Topbar layout**: by default the topbar spreads over the full width of the screen. With `header.layout: content`, the title sits just left of the content column and the links start just right of it. As you add links, the row first grows to the right, up to the theme toggle, which stays at the far right. After that it grows to the left, above the content. `nav_align` has no effect with this layout, and 700px and below looks the same as before. On screens without much room beside the content, the title starts at the left edge and the links end at the right.
 - **Sticky links**: at 700px and below, a link with `sticky: true` stays visible in a row just under the site title, or in the title's place with `show_title: false`, instead of going into the hamburger menu. Wider screens look the same with or without it. The row is a single line that scrolls sideways if it's too long, so it suits one to three short links. If every link is sticky, there is no hamburger button.
 - **Dark mode**: respects the visitor's OS preference on first visit, remembers an explicit toggle in `localStorage` after that. Colors are deliberately not pure black/white — see `_includes/css/variables.scss` to adjust.
 - **Printing**: pages always print in light colors, without the topbar, contents list and footer links. Long code lines and wide tables wrap instead of being cut off.

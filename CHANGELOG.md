@@ -4,6 +4,12 @@ Newest first. Times are local (UTC+06:00).
 
 <!-- entries -->
 
+## 2026-12-31 05:10:44 +0600
+
+**Add topbar layout beside the content**
+
+header.layout: content puts the site title just left of the content column and the links just right of it, instead of at the far edges of the screen. As links are added, the row grows to the right up to the theme toggle, then to the left above the content. It follows max_width. The default is still the full-width topbar, and 700px and below looks the same either way.
+
 ## 2026-12-31 05:04:34 +0600
 
 **Add section links beside headings**

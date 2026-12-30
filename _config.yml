@@ -11,6 +11,7 @@ theme_toggle: true
 header:
   sticky: true       # false = scrolls away with the page instead of staying pinned
   nav_align: center  # center | right
+  layout: full       # full | content (title and links right beside the content column)
 
 favicon: # e.g. /assets/favicon.ico
 

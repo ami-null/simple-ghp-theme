@@ -13,7 +13,7 @@
       {%- endfor %}
     </nav>
 {%- endcapture -%}
-<header class="site-header{% if site.header.sticky == false %} site-header--static{% endif %}">
+<header class="site-header{% if site.header.sticky == false %} site-header--static{% endif %}{% if site.header.layout == 'content' %} site-header--content{% endif %}">
   <div class="site-header__row">
     <div class="site-header__left">
       {%- if site.show_title != false %}
@@ -28,7 +28,7 @@
       {%- endfor %}
     </nav>
 
-    <div class="site-header__right{% if site.header.nav_align == 'right' and site.theme_toggle == false %} site-header__right--empty{% endif %}">
+    <div class="site-header__right{% if site.theme_toggle == false %}{% if site.header.nav_align == 'right' or site.header.layout == 'content' %} site-header__right--empty{% endif %}{% endif %}">
       {%- if site.theme_toggle != false %}
       <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark mode">
         <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">
