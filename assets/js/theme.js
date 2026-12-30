@@ -122,6 +122,9 @@
     }
   }
 {%- endif %}
+{%- if site.heading_links %}
+{% include js/heading-links.js %}
+{%- endif %}
 {%- assign code = site.syntax_highlighting %}
 {%- unless code.enabled == false %}{% if code.line_numbers or code.copy_button %}
 {% include js/code-blocks.js %}

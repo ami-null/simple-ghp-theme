@@ -1,0 +1,18 @@
+/* The # links that js/heading-links.js adds. The # is generated content, so it
+   isn't copied along with the heading. */
+.heading-link {
+  margin-left: 0.35em;
+  font-weight: 400;
+  color: var(--text-muted);
+  opacity: 0;
+}
+.heading-link::before { content: "#"; }
+.heading-link:hover { color: var(--accent); text-decoration: none; }
+:hover > .heading-link,
+.heading-link:focus { opacity: 1; }
+@media (hover: none) {
+  .heading-link { opacity: 1; }
+}
+@media print {
+  .heading-link { display: none; }
+}

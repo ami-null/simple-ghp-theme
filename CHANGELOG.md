@@ -4,6 +4,12 @@ Newest first. Times are local (UTC+06:00).
 
 <!-- entries -->
 
+## 2026-12-31 05:04:34 +0600
+
+**Add section links beside headings**
+
+heading_links: true shows a # link beside each heading from h2 to h6, for linking straight to that section. It appears on hover, and is always visible on touch screens. It is off by default, and then adds nothing to the built CSS and JS.
+
 ## 2026-12-31 05:03:47 +0600
 
 **Add max_width setting**

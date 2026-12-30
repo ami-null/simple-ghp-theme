@@ -6,5 +6,6 @@
 {% include css/header.scss %}
 {% include css/site-description.scss %}
 {% if site.toc.enabled %}{% include css/toc.scss %}{% endif %}
+{% if site.heading_links %}{% include css/heading-links.scss %}{% endif %}
 {% include css/footer.scss %}
 {% include css/print.scss %}
