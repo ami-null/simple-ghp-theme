@@ -4,6 +4,12 @@ Newest first. Times are local (UTC+06:00).
 
 <!-- entries -->
 
+## 2026-12-31 04:26:27 +0600
+
+**Add sticky topbar links**
+
+A link in nav_links can set sticky: true to stay visible on small screens instead of going into the hamburger menu. It shows just under the site title, or in the title's place when the title is hidden. Wide screens don't change, and neither do sites that don't use it.
+
 ## 2026-12-31 04:21:41 +0600
 
 **Simplify topbar link alignment**

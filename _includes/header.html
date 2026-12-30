@@ -1,14 +1,30 @@
+{%- comment -%}
+  Links with `sticky: true` are printed twice: once in the normal list, and once
+  in a small-screen list that stays out of the hamburger menu. That list goes
+  under the title, or in its place when the title is hidden.
+{%- endcomment -%}
+{%- assign sticky_links = site.nav_links | where: "sticky", true -%}
+{%- assign nav_size = site.nav_links | size -%}
+{%- assign sticky_size = sticky_links | size -%}
+{%- capture sticky_nav %}
+    <nav class="site-header__sticky" aria-label="Pinned">
+      {%- for link in sticky_links %}
+      <a class="nav-link" href="{% include link-url.html url=link.url %}">{{ link.text }}</a>
+      {%- endfor %}
+    </nav>
+{%- endcapture -%}
 <header class="site-header{% if site.header.sticky == false %} site-header--static{% endif %}">
   <div class="site-header__row">
     <div class="site-header__left">
       {%- if site.show_title != false %}
       <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+      {%- elsif sticky_size > 0 %}{{ sticky_nav }}
       {%- endif %}
     </div>
 
     <nav class="site-header__links{% if site.header.nav_align == 'right' %} site-header__links--right{% endif %}" id="nav-links" aria-label="Primary">
       {%- for link in site.nav_links %}
-      <a class="nav-link" href="{% include link-url.html url=link.url %}">{{ link.text }}</a>
+      <a class="nav-link{% if link.sticky == true %} nav-link--sticky{% endif %}" href="{% include link-url.html url=link.url %}">{{ link.text }}</a>
       {%- endfor %}
     </nav>
 
@@ -24,7 +40,7 @@
       </button>
       {%- endif %}
 
-      {%- if site.nav_links and site.nav_links.size > 0 %}
+      {%- if nav_size > sticky_size %}
       <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
         <span class="hamburger-bar"></span>
         <span class="hamburger-bar"></span>
@@ -33,4 +49,6 @@
       {%- endif %}
     </div>
   </div>
+  {%- if site.show_title != false and sticky_size > 0 %}{{ sticky_nav }}
+  {%- endif %}
 </header>

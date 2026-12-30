@@ -47,6 +47,7 @@ nav_links:                 # arbitrary links in the topbar; omit or leave empty 
     url: https://github.com/you/repo
   - text: Syllabus
     url: /syllabus/
+    sticky: true            # optional; keeps this link out of the hamburger menu on small screens
 
 toc:
   enabled: true
@@ -102,6 +103,7 @@ copyright: "&copy; 2026 Your Name. All rights reserved."   # second footer; omit
 - **Code color sets**: each is a file in `_includes/css/syntax/`. To use your own, copy one into the same folder in your site under a new name, change the colors, and set `theme` to that name. A name with no matching file stops the build with an error. Comments are faint in `solarized`, `gruvbox` and the dark `base16.monokai`, as in the originals. The light `base16.monokai` is darkened to stay readable. Credits and licenses are in `THIRD-PARTY-NOTICES`.
 - **Topbar**: a plain full-width bar, sticky by default. `header.sticky: false` makes it scroll away with the page instead of staying pinned.
 - **Topbar link alignment**: links are centered by default. `header.nav_align: right` puts them next to the theme toggle, with the site title (a link to your home page) on the left. Below 700px the links go into the hamburger menu either way.
+- **Sticky links**: at 700px and below, a link with `sticky: true` stays visible in a row just under the site title, or in the title's place with `show_title: false`, instead of going into the hamburger menu. Wider screens look the same with or without it. The row is a single line that scrolls sideways if it's too long, so it suits one to three short links. If every link is sticky, there is no hamburger button.
 - **Dark mode**: respects the visitor's OS preference on first visit, remembers an explicit toggle in `localStorage` after that. Colors are deliberately not pure black/white — see `_includes/css/variables.scss` to adjust.
 - **Fonts**: with `font.name` set, the theme loads it from Google Fonts and applies it via a CSS variable; without it, `--font-family` falls back to the system font stack, so nothing needs to be re-declared per site.
 

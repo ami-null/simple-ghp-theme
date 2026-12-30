@@ -1,3 +1,5 @@
+{%- assign sticky_links = site.nav_links | where: "sticky", true -%}
+{%- assign sticky_size = sticky_links | size -%}
 .site-header {
   position: sticky;
   top: 0;
@@ -86,6 +88,9 @@
   display: block;
 }
 
+/* Links with `sticky: true`: only shown on small screens (see below). */
+.site-header__sticky { display: none; }
+
 /* Right-aligned links with no theme toggle: drop the empty box after them, so
    its gap doesn't push them inward. */
 @media (min-width: 701px) {
@@ -113,6 +118,32 @@
     border-bottom: 1px solid var(--border);
   }
   .site-header__links .nav-link:last-child { border-bottom: none; }
+  .site-header__links .nav-link--sticky { display: none; }
+
+  /* One line that scrolls sideways if it's too long, so the header's height
+     stays predictable. */
+  .site-header__sticky {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    height: 36px;
+    padding: 0 20px 8px;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .site-header__sticky .nav-link { color: var(--text); font-size: 0.95rem; }
+  .site-header__sticky .nav-link:hover { color: var(--accent); }
+
+  /* In the title's place, when the title is hidden. */
+  .site-header__left { min-width: 0; }
+  .site-header__left .site-header__sticky { padding: 0; }
 
   .nav-toggle { display: flex; }
 }
+{%- if sticky_size > 0 and site.show_title != false %}
+
+/* The extra row under the title makes the sticky header 36px taller. */
+@media (max-width: 700px) {
+  html:not(.header-static) { scroll-padding-top: calc(var(--header-height) + 54px); }
+}
+{%- endif %}
