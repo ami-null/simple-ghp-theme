@@ -1,4 +1,6 @@
 :root {
+  color-scheme: light; /* colors of scrollbars and other browser-drawn parts */
+
   --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 
   --bg: #ffffff;
@@ -17,6 +19,7 @@
 /* Dark colors are for screens only, so pages always print in light colors. */
 @media screen {
   [data-theme="dark"] {
+    color-scheme: dark;
     --bg: #1a1a1a;
     --bg-alt: #232323;
     --text: #d8d8d8;
@@ -31,6 +34,7 @@
    (which sets data-theme before paint) never ran. */
 @media screen and (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]):not([data-theme="dark"]) {
+    color-scheme: dark;
     --bg: #1a1a1a;
     --bg-alt: #232323;
     --text: #d8d8d8;

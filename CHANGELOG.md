@@ -4,6 +4,12 @@ Newest first. Times are local (UTC+06:00).
 
 <!-- entries -->
 
+## 2026-12-31 05:01:23 +0600
+
+**Fix white scrollbars in dark mode**
+
+Wide tables, code blocks and long equations now get a dark scrollbar in dark mode, through the color-scheme property.
+
 ## 2026-12-31 05:00:47 +0600
 
 **Add print styles**
