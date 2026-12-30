@@ -34,9 +34,19 @@
   display: flex;
   gap: 20px;
   flex: 1 1 auto;
-  justify-content: center;
+  justify-content: space-between;
+}
+
+/* Links are grouped by alignment; only groups that have links are rendered. */
+.nav-group {
+  display: flex;
+  gap: 20px;
   flex-wrap: wrap;
 }
+.nav-group--center { margin: 0 auto; justify-content: center; }
+.nav-group--right { justify-content: flex-end; }
+.nav-group--right:first-child { margin-left: auto; }
+
 .site-header__links .nav-link {
   color: var(--text);
   font-size: 0.95rem;
@@ -83,6 +93,13 @@
   display: block;
 }
 
+/* An end of the bar with nothing in it, next to links aligned to that end:
+   drop it so its gap doesn't push the links inward. */
+@media (min-width: 701px) {
+  .site-header__left--empty,
+  .site-header__right--empty { display: none; }
+}
+
 /* Mobile: the same link list becomes a dropdown overlaying the page, so the
    sticky header stays one row tall. */
 @media (max-width: 700px) {
@@ -93,17 +110,23 @@
     left: 0;
     right: 0;
     flex-direction: column;
-    flex-wrap: nowrap;
     gap: 0;
     background: var(--bg);
     border-bottom: 1px solid var(--border);
   }
   .site-header__links.is-open { display: flex; }
+  .nav-group {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 0;
+    margin: 0;
+  }
+  .nav-group--right:first-child { margin-left: 0; }
   .site-header__links .nav-link {
     padding: 12px 20px;
     border-bottom: 1px solid var(--border);
   }
-  .site-header__links .nav-link:last-child { border-bottom: none; }
+  .nav-group:last-child .nav-link:last-child { border-bottom: none; }
 
   .nav-toggle { display: flex; }
 }

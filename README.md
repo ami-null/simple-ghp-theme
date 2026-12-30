@@ -33,6 +33,7 @@ theme_toggle: true       # false removes the light/dark toggle entirely
 
 header:
   sticky: true              # false = scrolls away with the page instead of staying pinned in view
+  nav_align: center         # left | center | right; where nav_links sit in the topbar
 
 favicon: /assets/favicon.ico   # optional; omit for no favicon
 
@@ -46,6 +47,7 @@ nav_links:                 # arbitrary links in the topbar; omit or leave empty 
     url: https://github.com/you/repo
   - text: Syllabus
     url: /syllabus/
+    align: left             # optional; left | center | right, overrides header.nav_align for this link
 
 toc:
   enabled: true
@@ -100,6 +102,7 @@ copyright: "&copy; 2026 Your Name. All rights reserved."   # second footer; omit
   That doesn't work on Jekyll's `highlight` tag. Put the tag inside `<div data-start="10" markdown="1">` instead, with a blank line on each side of it. Numbers are never included when code is copied.
 - **Code color sets**: each is a file in `_includes/css/syntax/`. To use your own, copy one into the same folder in your site under a new name, change the colors, and set `theme` to that name. A name with no matching file stops the build with an error. Comments are faint in `solarized`, `gruvbox` and the dark `base16.monokai`, as in the originals. The light `base16.monokai` is darkened to stay readable. Credits and licenses are in `THIRD-PARTY-NOTICES`.
 - **Topbar**: a plain full-width bar, sticky by default. `header.sticky: false` makes it scroll away with the page instead of staying pinned.
+- **Topbar link alignment**: links are centered by default. To put one link on the left and the rest on the right, set `header.nav_align: right` and add `align: left` to that one link. Left links come right after the site title, or take its place with `show_title: false`; right links sit next to the theme toggle. Below 700px every link goes into the hamburger menu, in the order left, center, right.
 - **Dark mode**: respects the visitor's OS preference on first visit, remembers an explicit toggle in `localStorage` after that. Colors are deliberately not pure black/white — see `_includes/css/variables.scss` to adjust.
 - **Fonts**: with `font.name` set, the theme loads it from Google Fonts and applies it via a CSS variable; without it, `--font-family` falls back to the system font stack, so nothing needs to be re-declared per site.
 

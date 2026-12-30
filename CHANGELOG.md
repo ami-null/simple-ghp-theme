@@ -4,6 +4,12 @@ Newest first. Times are local (UTC+06:00).
 
 <!-- entries -->
 
+## 2026-12-31 04:17:31 +0600
+
+**Add topbar link alignment**
+
+New header.nav_align setting (left, center or right) places the topbar links, and a link in nav_links can set its own align to override it. For one link on the left and the rest on the right, use nav_align: right and add align: left to that link. Sites that set neither keep their centered links. On small screens all links still go into the menu, left ones first. Sites that override _includes/header.html or _includes/css/header.scss need to update both together.
+
 ## 2026-12-31 03:49:23 +0600
 
 **Use Jekyll 4.4 for local preview**
