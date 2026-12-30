@@ -105,6 +105,7 @@ copyright: "&copy; 2026 Your Name. All rights reserved."   # second footer; omit
 - **Topbar link alignment**: links are centered by default. `header.nav_align: right` puts them next to the theme toggle, with the site title (a link to your home page) on the left. Below 700px the links go into the hamburger menu either way.
 - **Sticky links**: at 700px and below, a link with `sticky: true` stays visible in a row just under the site title, or in the title's place with `show_title: false`, instead of going into the hamburger menu. Wider screens look the same with or without it. The row is a single line that scrolls sideways if it's too long, so it suits one to three short links. If every link is sticky, there is no hamburger button.
 - **Dark mode**: respects the visitor's OS preference on first visit, remembers an explicit toggle in `localStorage` after that. Colors are deliberately not pure black/white — see `_includes/css/variables.scss` to adjust.
+- **Printing**: pages always print in light colors, without the topbar, contents list and footer links. Long code lines and wide tables wrap instead of being cut off.
 - **Fonts**: with `font.name` set, the theme loads it from Google Fonts and applies it via a CSS variable; without it, `--font-family` falls back to the system font stack, so nothing needs to be re-declared per site.
 
 ## Local preview
@@ -121,6 +122,6 @@ uses the demo `_config.yml` and `index.md` in this repo. They're for previewing 
 _layouts/       default.html (the real implementation), page.html and home.html (thin wrappers)
 _includes/      head, header, site-description, footer-links, footer-copyright, math, link-url
 _includes/js/   code-blocks (line numbers and copy button, added to theme.js when turned on)
-_includes/css/  variables, base, syntax, header, site-description, toc, footer (included by assets/main.scss, which works with old and new Sass)
+_includes/css/  variables, base, syntax, header, site-description, toc, footer, print (included by assets/main.scss, which works with old and new Sass)
 assets/         main.scss (compiles to main.css) and js/theme.js
 ```

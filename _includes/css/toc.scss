@@ -93,3 +93,8 @@
 .toc__item--h3 { padding-left: 14px; }
 .toc__item a { color: var(--text-muted); }
 .toc__item a.is-active { color: var(--accent); font-weight: 600; }
+
+@media print {
+  .content-area { display: block; padding: 0; }
+  .toc { display: none; }
+}

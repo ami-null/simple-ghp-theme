@@ -8,10 +8,12 @@
 /* Colors for the classes Jekyll's highlighter (Rouge) adds to code blocks. */
 :root { @include code-light; }
 
-[data-theme="dark"] { @include code-dark; }
+@media screen {
+  [data-theme="dark"] { @include code-dark; }
+}
 
 /* Same no-JS fallback as in variables.scss. */
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]):not([data-theme="dark"]) { @include code-dark; }
 }
 
@@ -81,5 +83,8 @@ table pre { white-space: pre; }
 .code-copy:focus { opacity: 1; }
 @media (hover: none) {
   .code-copy { opacity: 1; }
+}
+@media print {
+  .code-copy { display: none; }
 }
 {%- endif %}

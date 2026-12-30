@@ -14,19 +14,22 @@
   --header-height: 56px;
 }
 
-[data-theme="dark"] {
-  --bg: #1a1a1a;
-  --bg-alt: #232323;
-  --text: #d8d8d8;
-  --text-muted: #9a9a9a;
-  --border: #333333;
-  --accent: #7aa9f7;
-  --accent-contrast: #10151c;
+/* Dark colors are for screens only, so pages always print in light colors. */
+@media screen {
+  [data-theme="dark"] {
+    --bg: #1a1a1a;
+    --bg-alt: #232323;
+    --text: #d8d8d8;
+    --text-muted: #9a9a9a;
+    --border: #333333;
+    --accent: #7aa9f7;
+    --accent-contrast: #10151c;
+  }
 }
 
 /* Fallback for the rare case JS is disabled, so the toggle-setting script
    (which sets data-theme before paint) never ran. */
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]):not([data-theme="dark"]) {
     --bg: #1a1a1a;
     --bg-alt: #232323;

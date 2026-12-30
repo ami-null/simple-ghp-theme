@@ -4,6 +4,12 @@ Newest first. Times are local (UTC+06:00).
 
 <!-- entries -->
 
+## 2026-12-31 05:00:47 +0600
+
+**Add print styles**
+
+Printed pages now use the light colors even in dark mode, and leave out the topbar, contents list and footer links. Long code lines and wide tables wrap instead of being cut off at the page edge. The styles are in _includes/css/print.scss. Sites with their own copy of assets/main.scss need to include it there.
+
 ## 2026-12-31 04:26:27 +0600
 
 **Add sticky topbar links**
