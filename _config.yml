@@ -40,7 +40,7 @@ math:
 
 syntax_highlighting:
   enabled: true
-  theme: default    # default | github | solarized
+  theme: default    # default | github | solarized | gruvbox | base16.monokai
   wrap: false
   line_numbers: true
   copy_button: true

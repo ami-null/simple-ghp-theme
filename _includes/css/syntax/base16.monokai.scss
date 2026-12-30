@@ -1,0 +1,24 @@
+// Colors from Monokai by Wimer Hazenberg, as mapped in Rouge's base16.monokai.
+// See THIRD-PARTY-NOTICES. The originals are too pale to read on a light
+// background, so the light version uses darker shades of the same hues.
+@mixin code-light {
+  --code-bg: #f9f8f5;
+  --code-text: #272822;
+  --code-comment: #726e5c;
+  --code-keyword: #8541ff;
+  --code-string: #577a11;
+  --code-number: #577a11;
+  --code-name: #9d610d;
+  --code-deleted: #dc0653;
+}
+
+@mixin code-dark {
+  --code-bg: #272822;
+  --code-text: #f8f8f2;
+  --code-comment: #75715e;
+  --code-keyword: #ae81ff;
+  --code-string: #a6e22e;
+  --code-number: #a6e22e;
+  --code-name: #f4bf75;
+  --code-deleted: #f92672;
+}

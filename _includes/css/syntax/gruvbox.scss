@@ -1,0 +1,20 @@
+// Colors from gruvbox by Pavel Pertsev, as mapped in Rouge. See THIRD-PARTY-NOTICES.
+@mixin code-light {
+  --code-bg: #fbf1c7;
+  --code-text: #282828;
+  --code-comment: #928374;
+  --code-keyword: #9d0006;
+  --code-string: #79740e;
+  --code-number: #8f3f71;
+  --code-name: #427b58;
+}
+
+@mixin code-dark {
+  --code-bg: #282828;
+  --code-text: #fbf1c7;
+  --code-comment: #928374;
+  --code-keyword: #fb4934;
+  --code-string: #b8bb26;
+  --code-number: #d3869b;
+  --code-name: #8ec07c;
+}

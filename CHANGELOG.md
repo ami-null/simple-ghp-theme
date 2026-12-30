@@ -4,6 +4,12 @@ Newest first. Times are local (UTC+06:00).
 
 <!-- entries -->
 
+## 2026-12-31 03:39:59 +0600
+
+**Add gruvbox and Monokai color sets**
+
+syntax_highlighting.theme also accepts gruvbox and base16.monokai. The new THIRD-PARTY-NOTICES file credits the projects the color sets come from and includes their MIT license.
+
 ## 2026-12-31 03:31:17 +0600
 
 **Add syntax highlighting options**
