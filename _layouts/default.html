@@ -18,7 +18,7 @@
   {{ content }}
 </main>
 {%- else %}
-<div class="content-area">
+<div class="content-area{% if site.toc.enabled %} content-area--with-toc{% endif %}">
   {%- if site.toc.enabled %}
   <aside class="toc toc--{{ toc_position }}">
     <nav id="toc-nav" aria-label="Table of contents"></nav>

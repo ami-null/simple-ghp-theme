@@ -4,6 +4,12 @@ Newest first. Times are local (UTC+06:00).
 
 <!-- entries -->
 
+## 2026-12-31 02:49:11 +0600
+
+**Keep content centered on mid-width screens**
+
+The contents list no longer touches the screen edge or pushes the content off center. The content column narrows instead.
+
 ## 2026-12-31 02:49:10 +0600
 
 **Fix stale contents highlight**

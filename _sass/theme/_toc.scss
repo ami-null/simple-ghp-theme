@@ -16,6 +16,16 @@
   align-items: start;
 }
 
+/* Keep both gutters at least as wide as the TOC. On mid-width screens the
+   content column narrows instead of being pushed off center. */
+.content-area--with-toc {
+  grid-template-columns:
+    minmax(var(--toc-width), 1fr)
+    minmax(0, var(--max-width))
+    minmax(var(--toc-width), 1fr);
+  padding: 0 16px;
+}
+
 .content-area .page-content {
   grid-column: 2;
   max-width: none;
@@ -42,6 +52,7 @@
 @media (max-width: 1150px) {
   .content-area {
     display: block;
+    padding: 0;
   }
 
   .content-area .page-content {
