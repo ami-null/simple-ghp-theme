@@ -4,6 +4,12 @@ Newest first. Times are local (UTC+06:00).
 
 <!-- entries -->
 
+## 2026-12-31 02:49:09 +0600
+
+**Document inline math and add math.single_dollar**
+
+The README now recommends $$...$$ for inline math, and the demo page uses it. Setting math.single_dollar: false stops prices like $5 being read as math. The default is unchanged, so existing pages keep working.
+
 ## 2026-12-31 02:49:08 +0600
 
 **Keep headings clear of the sticky header**

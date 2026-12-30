@@ -8,7 +8,7 @@ This is a demo page for previewing the theme locally with `bundle exec jekyll se
 
 ## Heading Two
 
-Some text with inline math $\Var(\bx) = \sigma^2$ and a display equation:
+Some text with inline math $$\Var(\bx) = \sigma^2$$ and a display equation:
 
 $$
 \by = \bX\bbeta + \varepsilon

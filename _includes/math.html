@@ -3,7 +3,7 @@
 <script>
   window.MathJax = {
     tex: {
-      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      inlineMath: [{% unless site.math.single_dollar == false %}['$', '$'], {% endunless %}['\\(', '\\)']],
       displayMath: [['$$', '$$'], ['\\[', '\\]']],
       macros: {
         {%- for macro in site.math.macros -%}
@@ -24,7 +24,7 @@
       renderMathInElement(document.body, {
         delimiters: [
           {left: "$$", right: "$$", display: true},
-          {left: "$", right: "$", display: false},
+          {% unless site.math.single_dollar == false %}{left: "$", right: "$", display: false},{% endunless %}
           {left: "\\[", right: "\\]", display: true},
           {left: "\\(", right: "\\)", display: false}
         ],
