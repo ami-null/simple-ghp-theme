@@ -1,3 +1,7 @@
+{%- comment -%} max_width in _config.yml: a plain number means pixels. {%- endcomment -%}
+{%- assign max_width = site.max_width | default: 800 -%}
+{%- assign max_width_number = max_width | plus: 0 -%}
+{%- if max_width == max_width_number %}{% assign max_width = max_width | append: 'px' %}{% endif -%}
 :root {
   color-scheme: light; /* colors of scrollbars and other browser-drawn parts */
 
@@ -11,7 +15,7 @@
   --accent: #3568c9;
   --accent-contrast: #ffffff;
 
-  --max-width: 800px;
+  --max-width: {{ max_width }};
   --toc-width: 220px;
   --header-height: 56px;
 }

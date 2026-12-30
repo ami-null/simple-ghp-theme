@@ -35,6 +35,8 @@ header:
   sticky: true              # false = scrolls away with the page instead of staying pinned in view
   nav_align: center         # center | right; where nav_links sit in the topbar
 
+max_width: 800px            # optional; width of the content column, e.g. 1000px for wide tables; defaults to 800px
+
 favicon: /assets/favicon.ico   # optional; omit for no favicon
 
 font:

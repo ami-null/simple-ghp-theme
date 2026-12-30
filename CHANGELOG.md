@@ -6,6 +6,12 @@ Newest first. Times are local (UTC+06:00).
 
 ## 2026-12-31 05:03:47 +0600
 
+**Add max_width setting**
+
+max_width sets the width of the content column, for example 1000px to give wide tables more room. The description, contents box and footer follow it. The default is still 800px. With a side contents list, the column still narrows when the screen has no room for both.
+
+## 2026-12-31 05:03:47 +0600
+
 **Fix side contents list placement**
 
 With toc.position: right, the content started below the end of the contents list instead of beside it. Both now start at the same height. At 1150px and below, the contents list box is as wide as the content again instead of shrinking to its text.
