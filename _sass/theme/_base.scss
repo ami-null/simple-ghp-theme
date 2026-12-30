@@ -62,6 +62,14 @@ th, td {
 }
 th { background: var(--bg-alt); }
 
+/* Long display equations scroll on their own instead of widening the page. */
+.katex-display,
+mjx-container[display="true"] {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 0;
+}
+
 .wrapper {
   max-width: var(--max-width);
   margin: 0 auto;

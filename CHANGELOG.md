@@ -4,6 +4,12 @@ Newest first. Times are local (UTC+06:00).
 
 <!-- entries -->
 
+## 2026-12-31 02:49:10 +0600
+
+**Stop long equations widening the page**
+
+Long display equations now scroll on their own, in both KaTeX and MathJax.
+
 ## 2026-12-31 02:49:09 +0600
 
 **Document inline math and add math.single_dollar**
