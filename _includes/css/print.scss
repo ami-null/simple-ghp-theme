@@ -4,8 +4,7 @@
   .site-header,
   .footer-links { display: none; }
 
-  .page-content,
-  .content-area .page-content { max-width: none; padding: 24px 0; }
+  .page-content { max-width: none; padding: 24px 0; }
   .wrapper { max-width: none; padding: 0; }
 
   /* Paper can't scroll: wrap long code lines, and let wide tables wrap inside

@@ -50,7 +50,7 @@ nav_links:                 # arbitrary links in the topbar; omit or leave empty 
     sticky: true            # optional; keeps this link out of the hamburger menu on small screens
 
 toc:
-  enabled: true
+  enabled: true             # false leaves the contents list out of the built CSS and JS
   position: right           # left | right | top
                               # left/right: floating sidebar beside the content (collapses above content at 1150px and below)
                               # top: full-width block right below the topbar/description

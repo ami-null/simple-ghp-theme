@@ -42,6 +42,7 @@
       if (e.key === "Escape") setNav(false);
     });
   }
+{%- if site.toc.enabled %}
 
   // --- Table of contents: auto-extract from headings ---
   var tocNav = document.getElementById("toc-nav");
@@ -120,6 +121,7 @@
       requestUpdate();
     }
   }
+{%- endif %}
 {%- assign code = site.syntax_highlighting %}
 {%- unless code.enabled == false %}{% if code.line_numbers or code.copy_button %}
 {% include js/code-blocks.js %}

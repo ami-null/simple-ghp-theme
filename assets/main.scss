@@ -5,6 +5,6 @@
 {% unless site.syntax_highlighting.enabled == false %}{% include css/syntax.scss %}{% endunless %}
 {% include css/header.scss %}
 {% include css/site-description.scss %}
-{% include css/toc.scss %}
+{% if site.toc.enabled %}{% include css/toc.scss %}{% endif %}
 {% include css/footer.scss %}
 {% include css/print.scss %}

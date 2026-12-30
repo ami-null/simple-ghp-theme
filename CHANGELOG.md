@@ -4,6 +4,12 @@ Newest first. Times are local (UTC+06:00).
 
 <!-- entries -->
 
+## 2026-12-31 05:03:21 +0600
+
+**Leave out unused contents list code**
+
+With toc.enabled: false, or no toc section, the contents list no longer adds anything to the built CSS and JS. Pages look the same as before. Sites with their own copy of _layouts/default.html, assets/main.scss or _includes/css/toc.scss need to update them together, because .page-content moved to _includes/css/base.scss.
+
 ## 2026-12-31 05:01:23 +0600
 
 **Fix white scrollbars in dark mode**

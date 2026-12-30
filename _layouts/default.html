@@ -12,22 +12,22 @@
 
 {%- assign toc_position = site.toc.position | default: 'right' -%}
 
-{%- if site.toc.enabled and toc_position == 'top' %}
-<nav class="toc toc--top" id="toc-nav" aria-label="Table of contents"></nav>
-<main class="page-content">
-  {{ content }}
-</main>
-{%- else %}
-<div class="content-area{% if site.toc.enabled %} content-area--with-toc{% endif %}">
-  {%- if site.toc.enabled %}
+{%- if site.toc.enabled and toc_position != 'top' %}
+<div class="content-area">
   <aside class="toc toc--{{ toc_position }}">
     <nav id="toc-nav" aria-label="Table of contents"></nav>
   </aside>
-  {%- endif %}
   <main class="page-content">
     {{ content }}
   </main>
 </div>
+{%- else %}
+{%- if site.toc.enabled %}
+<nav class="toc toc--top" id="toc-nav" aria-label="Table of contents"></nav>
+{%- endif %}
+<main class="page-content">
+  {{ content }}
+</main>
 {%- endif %}
 
 {% include footer-links.html %}

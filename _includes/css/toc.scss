@@ -1,9 +1,3 @@
-.page-content {
-  max-width: var(--max-width);
-  margin: 0 auto;
-  padding: 32px 24px;
-}
-
 /* Left/right TOC: a 3-column grid with the content centered in the middle
    column and the TOC placed in a gutter column, instead of viewport-relative
    fixed positioning. This means the TOC's start position is wherever normal
@@ -11,14 +5,10 @@
    their height happens to be) rather than a guessed pixel offset. */
 .content-area {
   display: grid;
-  grid-template-columns: 1fr minmax(0, var(--max-width)) 1fr;
   column-gap: 24px;
   align-items: start;
-}
-
-/* Keep both gutters at least as wide as the TOC. On mid-width screens the
-   content column narrows instead of being pushed off center. */
-.content-area--with-toc {
+  /* Keep both gutters at least as wide as the TOC. On mid-width screens the
+     content column narrows instead of being pushed off center. */
   grid-template-columns:
     minmax(var(--toc-width), 1fr)
     minmax(0, var(--max-width))
@@ -96,5 +86,6 @@
 
 @media print {
   .content-area { display: block; padding: 0; }
+  .content-area .page-content { max-width: none; padding: 24px 0; }
   .toc { display: none; }
 }

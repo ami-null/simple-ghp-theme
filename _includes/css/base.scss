@@ -68,6 +68,12 @@ mjx-container[display="true"] {
   padding: 4px 0;
 }
 
+.page-content {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
 .wrapper {
   max-width: var(--max-width);
   margin: 0 auto;
