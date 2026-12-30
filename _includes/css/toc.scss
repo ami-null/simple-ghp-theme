@@ -18,12 +18,14 @@
 
 .content-area .page-content {
   grid-column: 2;
+  grid-row: 1; /* level with the TOC, which comes first in the page */
   max-width: none;
   margin: 0;
 }
 
 .toc--left,
 .toc--right {
+  grid-row: 1;
   position: sticky;
   /* Clears the sticky header with a gap. */
   top: calc(var(--header-height) + 18px);
@@ -53,6 +55,7 @@
   .toc--left,
   .toc--right {
     position: static;
+    justify-self: auto;
     width: auto;
     max-width: var(--max-width);
     max-height: none;

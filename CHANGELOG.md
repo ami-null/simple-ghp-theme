@@ -4,6 +4,12 @@ Newest first. Times are local (UTC+06:00).
 
 <!-- entries -->
 
+## 2026-12-31 05:03:47 +0600
+
+**Fix side contents list placement**
+
+With toc.position: right, the content started below the end of the contents list instead of beside it. Both now start at the same height. At 1150px and below, the contents list box is as wide as the content again instead of shrinking to its text.
+
 ## 2026-12-31 05:03:21 +0600
 
 **Leave out unused contents list code**
