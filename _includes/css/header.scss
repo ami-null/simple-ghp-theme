@@ -97,6 +97,18 @@
   .site-header__right--empty { display: none; }
 }
 
+{% unless site.header.layout == 'content' or site.header.nav_align == 'right' -%}
+/* Centered links: equal boxes on both sides keep them in the middle of the
+   page, however long the title is. With many links the boxes shrink to their
+   contents, and the links use the space that's left. */
+@media (min-width: 701px) {
+  .site-header__left,
+  .site-header__right { flex: 1 1 0; min-width: max-content; }
+  .site-header__right { justify-content: flex-end; }
+  .site-header__links { flex: 0 1 auto; }
+}
+
+{% endunless -%}
 {% if site.header.layout == 'content' -%}
 /* header.layout: content — the title ends at the content column's left edge,
    and the links start at its right edge. An empty spacer as wide as the column

@@ -4,6 +4,12 @@ Newest first. Times are local (UTC+06:00).
 
 <!-- entries -->
 
+## 2026-12-31 05:13:52 +0600
+
+**Center topbar links on the page**
+
+With the default nav_align: center, the links were centered in the space between the title and the theme toggle, so they sat to the right of the page's middle. They now line up with the content below. With a long title or many links, they move over only as far as they need to.
+
 ## 2026-12-31 05:10:44 +0600
 
 **Add topbar layout beside the content**
