@@ -13,7 +13,7 @@
       {%- endfor %}
     </nav>
 {%- endcapture -%}
-<header class="site-header{% if site.header.sticky == false %} site-header--static{% endif %}{% if site.header.layout == 'content' %} site-header--content{% endif %}">
+<header class="site-header{% if site.header.sticky == false %} site-header--static{% endif %}">
   <div class="site-header__row">
     <div class="site-header__left">
       {%- if site.show_title != false %}
@@ -22,13 +22,13 @@
       {%- endif %}
     </div>
 
-    <nav class="site-header__links{% if site.header.nav_align == 'right' %} site-header__links--right{% endif %}" id="nav-links" aria-label="Primary">
+    <nav class="site-header__links" id="nav-links" aria-label="Primary">
       {%- for link in site.nav_links %}
       <a class="nav-link{% if link.sticky == true %} nav-link--sticky{% endif %}" href="{% include link-url.html url=link.url %}">{{ link.text }}</a>
       {%- endfor %}
     </nav>
 
-    <div class="site-header__right{% if site.theme_toggle == false %}{% if site.header.nav_align == 'right' or site.header.layout == 'content' %} site-header__right--empty{% endif %}{% endif %}">
+    <div class="site-header__right{% if site.theme_toggle == false %} site-header__right--empty{% endif %}">
       {%- if site.theme_toggle != false %}
       <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark mode">
         <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">

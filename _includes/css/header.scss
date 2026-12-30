@@ -34,13 +34,11 @@
 
 .site-header__links {
   display: flex;
-  gap: 20px;
+  gap: 0 20px;
   flex: 1 1 auto;
-  justify-content: center;
+  justify-content: flex-end;
   flex-wrap: wrap;
 }
-/* header.nav_align: right */
-.site-header__links--right { justify-content: flex-end; }
 
 .site-header__links .nav-link {
   color: var(--text);
@@ -91,75 +89,62 @@
 /* Links with `sticky: true`: only shown on small screens (see below). */
 .site-header__sticky { display: none; }
 
-/* Right-aligned links with no theme toggle: drop the empty box after them, so
-   its gap doesn't push them inward. */
+/* No theme toggle: drop the empty box after the links, so its gap doesn't push
+   them inward. */
 @media (min-width: 701px) {
   .site-header__right--empty { display: none; }
 }
 
+{% if site.header.layout == 'outside' or site.header.layout == 'inside' -%}
 {% assign toc_position = site.toc.position | default: 'right' -%}
-{% unless site.header.layout == 'content' or site.header.nav_align == 'right' -%}
-/* Centered links: the row is as wide as the content column, so the title and
-   the theme toggle line up with the text below. It widens evenly on both sides
-   if the links need more room. Equal boxes beside the links keep them in the
-   middle, and shrink to their contents when space is short. */
+/* header.layout: outside or inside. The title, links and theme toggle follow
+   the content column instead of the edges of the screen. */
 @media (min-width: 701px) {
   .site-header { --column-width: var(--max-width); }
   .site-header__row {
-    width: fit-content;
-    min-width: min(100%, var(--column-width));
-    margin: 0 auto;
+    justify-content: flex-start;
     padding: 0 24px; /* same as .page-content */
   }
-  .site-header__left,
-  .site-header__right { flex: 1 1 0; min-width: max-content; }
-  .site-header__right { justify-content: flex-end; }
   .site-header__links { flex: 0 1 auto; }
-}
-{%- if site.toc.enabled and toc_position != 'top' %}
+  {%- if site.nav_links.size == 0 or site.nav_links == nil %}
+  .site-header__links { display: none; }
+  {%- endif %}
+  .site-header__row::before { content: ""; flex: 1 1 0; }
+{%- if site.header.layout == 'outside' %}
 
-/* Beside a side contents list the column can be narrower than max_width. Same
-   sum as the grid in toc.scss; 80px is its gaps and padding. */
-@media (min-width: 1151px) {
-  .site-header { --column-width: min(var(--max-width), 100% - 2 * var(--toc-width) - 80px); }
-}
-{%- endif %}
-
-{% endunless -%}
-{% if site.header.layout == 'content' -%}
-/* header.layout: content — the title ends at the content column's left edge,
-   and the links start at its right edge. An empty spacer as wide as the column
-   sits between them. It gives up its width once the links run out of room on
-   the right, so they then grow leftward. The title gives way last. */
-@media (min-width: 701px) {
-  .site-header--content { --column-width: var(--max-width); }
-  .site-header--content .site-header__left {
+  /* The title ends at the column's left edge and the links start at its right
+     edge, with an empty spacer as wide as the column between them. The spacer
+     gives up its width once the links run out of room on the right, so they
+     then grow leftward. The title gives way last. */
+  .site-header__row::before { max-width: calc(var(--column-width) - 32px); /* less the gaps beside it */ }
+  .site-header__left {
     order: -1; /* before the spacer */
     flex: 10000 1 0;
     min-width: max-content;
     max-width: calc(50% - var(--column-width) / 2);
     text-align: right;
   }
-  .site-header--content .site-header__row::before {
-    content: "";
-    flex: 1 1 0;
-    max-width: calc(var(--column-width) - 32px); /* less the gaps beside it */
+{%- else %}
+
+  /* Everything starts at the text's left edge. An empty spacer fills the margin
+     before it, and shrinks once the links run out of room on the right. */
+  .site-header__row::before {
+    max-width: calc(50% - var(--column-width) / 2 + 24px);
+    margin-right: -16px; /* cancels the row's gap */
   }
-  .site-header--content .site-header__links {
-    flex: 0 1 auto;
-    justify-content: flex-end;
-    gap: 0 20px;
-  }
-  .site-header--content .site-header__right { margin-left: auto; }
+  {%- if site.show_title == false %}
+  .site-header__left { display: none; }
+  {%- else %}
+  .site-header__links { margin-left: 16px; }
+  {%- endif %}
+{%- endif %}
 }
 {%- if site.toc.enabled and toc_position != 'top' %}
 
 /* Beside a side contents list the column can be narrower than max_width. Same
-   sum as the grid in toc.scss; 40px is its gaps and padding, less the row's. */
+   sum as the grid in toc.scss; 32px is its gaps and padding, less the row's. */
 @media (min-width: 1151px) {
-  .site-header--content {
-    --column-width: min(var(--max-width), 100% - 2 * var(--toc-width) - 40px);
-  }
+  .site-header { --column-width: min(var(--max-width), 100% - 2 * var(--toc-width) - 32px); }
 }
 {%- endif %}
 

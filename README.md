@@ -33,8 +33,10 @@ theme_toggle: true       # false removes the light/dark toggle entirely
 
 header:
   sticky: true              # false = scrolls away with the page instead of staying pinned in view
-  nav_align: center         # center | right; where nav_links sit in the topbar
-  layout: full              # full | content; full follows nav_align, content puts the title and nav_links right beside the content column
+  layout: full              # full | outside | inside; where the title and nav_links sit on larger screens
+                              # full: title at the far left of the screen, links and theme toggle at the far right
+                              # outside: title just left of the content column, links and theme toggle just right of it
+                              # inside: title, links and theme toggle in a row from the content's left edge
 
 max_width: 800px            # optional; width of the content column, e.g. 1000px for wide tables; defaults to 800px
 
@@ -108,8 +110,7 @@ copyright: "&copy; 2026 Your Name. All rights reserved."   # second footer; omit
   That doesn't work on Jekyll's `highlight` tag. Put the tag inside `<div data-start="10" markdown="1">` instead, with a blank line on each side of it. Numbers are never included when code is copied.
 - **Code color sets**: each is a file in `_includes/css/syntax/`. To use your own, copy one into the same folder in your site under a new name, change the colors, and set `theme` to that name. A name with no matching file stops the build with an error. Comments are faint in `solarized`, `gruvbox` and the dark `base16.monokai`, as in the originals. The light `base16.monokai` is darkened to stay readable. Credits and licenses are in `THIRD-PARTY-NOTICES`.
 - **Topbar**: a plain full-width bar, sticky by default. `header.sticky: false` makes it scroll away with the page instead of staying pinned.
-- **Topbar link alignment**: links are centered by default, and the site title (a link to your home page) and the theme toggle line up with the edges of the text below. If the links need more room, the row widens on both sides. `header.nav_align: right` spreads the topbar over the full width of the screen instead, with the title at the far left and the links next to the theme toggle at the far right. Below 700px the links go into the hamburger menu either way.
-- **Topbar layout**: with `header.layout: content`, the title sits just left of the content column and the links start just right of it. As you add links, the row first grows to the right, up to the theme toggle, which stays at the far right. After that it grows to the left, above the content. `nav_align` has no effect with this layout, and 700px and below looks the same as before. On screens without much room beside the content, the title starts at the left edge and the links end at the right.
+- **Topbar layout**: `header.layout` sets where the site title (a link to your home page), the links and the theme toggle go. `full`, the default, uses the full width of the screen and ignores the content's margins. `outside` and `inside` follow the content column, including `max_width`. With both, the row grows to the right as you add links, up to the edge of the screen, and then to the left. With `outside` on screens without much room beside the content, the title starts at the left edge and the links end at the right. At 700px and below all three look the same, with the links in the hamburger menu and the theme toggle always visible.
 - **Sticky links**: at 700px and below, a link with `sticky: true` stays visible in a row just under the site title, or in the title's place with `show_title: false`, instead of going into the hamburger menu. Wider screens look the same with or without it. The row is a single line that scrolls sideways if it's too long, so it suits one to three short links. If every link is sticky, there is no hamburger button.
 - **Dark mode**: respects the visitor's OS preference on first visit, remembers an explicit toggle in `localStorage` after that. Colors are deliberately not pure black/white — see `_includes/css/variables.scss` to adjust.
 - **Printing**: pages always print in light colors, without the topbar, contents list and footer links. Long code lines and wide tables wrap instead of being cut off.

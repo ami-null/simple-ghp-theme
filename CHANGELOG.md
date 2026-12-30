@@ -4,6 +4,12 @@ Newest first. Times are local (UTC+06:00).
 
 <!-- entries -->
 
+## 2026-12-31 05:21:39 +0600
+
+**Settle on three topbar layouts**
+
+header.layout is now full (the default), outside or inside. full puts the title at the far left of the screen and the links and theme toggle at the far right. outside puts the title just left of the content column, and the links and theme toggle just right of it. inside puts all three in a row from the content's left edge. This replaces header.nav_align, which no longer does anything: sites with nav_align: right look the same, and sites with centered links now get full. It also replaces the centered topbar and layout: content from the entries just below. Links that wrap onto a second line now fit inside the topbar. 700px and below looks the same as before.
+
 ## 2026-12-31 05:15:54 +0600
 
 **Line up the topbar with the content**
