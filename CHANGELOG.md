@@ -4,6 +4,12 @@ Newest first. Times are local (UTC+06:00).
 
 <!-- entries -->
 
+## 2026-12-31 02:54:45 +0600
+
+**Replace Sass imports with Jekyll includes**
+
+The style files moved from _sass/theme/ to _includes/css/, and assets/main.scss now includes them. This removes the Sass @import warning and still works with GitHub's classic build. Sites that override a file in _sass/theme/ need to move their copy to _includes/css/ and drop the leading underscore.
+
 ## 2026-12-31 02:49:13 +0600
 
 **Add syntax colors to code blocks**

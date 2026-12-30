@@ -82,7 +82,7 @@ copyright: "&copy; 2026 Your Name. All rights reserved."   # second footer; omit
 - **Inline math**: write it as `$$...$$` inside a paragraph, and put display equations on their own lines between `$$` markers with a blank line around them. Jekyll's Markdown processor (kramdown) knows `$$` is math but treats `$...$` as ordinary text, so `$P(A|B)$` can turn into a table and `$\{x\}$` loses its braces. `$...$` still works for simple expressions; set `math.single_dollar: false` to turn it off. Inside `$$...$$`, use `\mid` or `\vert` instead of a bare `|`.
 - **Table of contents**: entries are pulled from `h2`/`h3` elements in the page content at load time (a small script in `assets/js/theme.js`), including a scroll-based highlight of the current section. No config needed per page — it just reads what's on the page. With `position: left` or `right`, the TOC sits in a grid gutter column beside the centered content column (`position: sticky`, so it starts wherever it naturally falls below your header/description and then sticks while scrolling) rather than sharing a container with the content, so the content column stays centered the same way with or without a TOC. At 1150px viewport width and below there's no room for that gutter, so it falls back to a static block right below the description — same spot `position: top` always uses.
 - **Topbar**: sticky and visually detached (rounded corners, shadow, margin from the viewport edges) by default — `header.floating: false` reverts it to a plain full-width bar, and `header.sticky: false` makes it scroll away with the page instead of staying pinned. The two are independent, so any combination works.
-- **Dark mode**: respects the visitor's OS preference on first visit, remembers an explicit toggle in `localStorage` after that. Colors are deliberately not pure black/white — see `_sass/theme/_variables.scss` to adjust.
+- **Dark mode**: respects the visitor's OS preference on first visit, remembers an explicit toggle in `localStorage` after that. Colors are deliberately not pure black/white — see `_includes/css/variables.scss` to adjust.
 - **Fonts**: with `font.name` set, the theme loads it from Google Fonts and applies it via a CSS variable; without it, `--font-family` falls back to the system font stack, so nothing needs to be re-declared per site.
 
 ## Local preview
@@ -98,6 +98,6 @@ uses the demo `_config.yml` and `index.md` in this repo. They're for previewing 
 ```
 _layouts/       default.html (the real implementation), page.html and home.html (thin wrappers)
 _includes/      head, header, site-description, footer-links, footer-copyright, math, link-url
-_sass/theme/    variables, base, syntax, header, site-description, toc, footer
+_includes/css/  variables, base, syntax, header, site-description, toc, footer (included by assets/main.scss, which works with old and new Sass)
 assets/         main.scss (compiles to main.css) and js/theme.js
 ```

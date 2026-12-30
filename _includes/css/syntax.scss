@@ -15,7 +15,7 @@
   --code-name: #cfabff;
 }
 
-/* Same no-JS fallback as in _variables.scss. */
+/* Same no-JS fallback as in variables.scss. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]):not([data-theme="dark"]) {
     --code-comment: #9a9a9a;
