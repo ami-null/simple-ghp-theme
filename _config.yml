@@ -10,7 +10,7 @@ theme_toggle: true
 
 header:
   sticky: true       # false = scrolls away with the page instead of staying pinned
-  layout: full       # full | outside | inside (see README.md)
+  layout: inside     # inside | outside | full (see README.md)
 
 favicon: # e.g. /assets/favicon.ico
 

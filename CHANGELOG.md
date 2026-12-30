@@ -4,6 +4,12 @@ Newest first. Times are local (UTC+06:00).
 
 <!-- entries -->
 
+## 2026-12-31 05:30:30 +0600
+
+**Make inside the default topbar layout**
+
+Sites that don't set header.layout now get inside: the title at the content's left edge, and the links and theme toggle at its right edge. Set layout: full to use the full width of the screen. 700px and below looks the same as before.
+
 ## 2026-12-31 05:24:36 +0600
 
 **Align inside layout to both margins**

@@ -95,9 +95,10 @@
   .site-header__right--empty { display: none; }
 }
 
-{% if site.header.layout == 'outside' or site.header.layout == 'inside' -%}
+{% assign header_layout = site.header.layout | default: 'inside' -%}
+{% if header_layout != 'full' -%}
 {% assign toc_position = site.toc.position | default: 'right' -%}
-/* header.layout: outside or inside. The title, links and theme toggle follow
+/* header.layout: inside (the default) or outside. The title, links and theme toggle follow
    the content column instead of the edges of the screen. */
 @media (min-width: 701px) {
   .site-header { --column-width: var(--max-width); }
@@ -105,7 +106,7 @@
     justify-content: flex-start;
     padding: 0 24px; /* same as .page-content */
   }
-{%- if site.header.layout == 'outside' %}
+{%- if header_layout == 'outside' %}
 
   /* The title ends at the column's left edge and the links start at its right
      edge, with an empty spacer as wide as the column between them. The spacer
