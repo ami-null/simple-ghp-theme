@@ -1,3 +1,5 @@
+---
+---
 (function () {
   "use strict";
 
@@ -118,4 +120,8 @@
       requestUpdate();
     }
   }
+{%- assign code = site.syntax_highlighting %}
+{%- unless code.enabled == false %}{% if code.line_numbers or code.copy_button %}
+{% include js/code-blocks.js %}
+{%- endif %}{% endunless %}
 })();

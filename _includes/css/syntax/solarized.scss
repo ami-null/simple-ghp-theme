@@ -1,0 +1,23 @@
+@mixin code-light {
+  --code-bg: #fdf6e3;
+  --code-text: #657b83;
+  --code-comment: #93a1a1;
+  --code-keyword: #859900;
+  --code-string: #2aa198;
+  --code-number: #d33682;
+  --code-name: #268bd2;
+  --code-deleted: #dc322f;
+  --code-inserted: #859900;
+}
+
+@mixin code-dark {
+  --code-bg: #002b36;
+  --code-text: #839496;
+  --code-comment: #586e75;
+  --code-keyword: #859900;
+  --code-string: #2aa198;
+  --code-number: #d33682;
+  --code-name: #268bd2;
+  --code-deleted: #dc322f;
+  --code-inserted: #859900;
+}

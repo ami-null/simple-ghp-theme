@@ -1,0 +1,23 @@
+@mixin code-light {
+  --code-bg: #f6f8fa;
+  --code-text: #24292f;
+  --code-comment: #57606a;
+  --code-keyword: #cf222e;
+  --code-string: #0a3069;
+  --code-number: #0550ae;
+  --code-name: #8250df;
+  --code-deleted: #82071e;
+  --code-inserted: #116329;
+}
+
+@mixin code-dark {
+  --code-bg: #161b22;
+  --code-text: #e6edf3;
+  --code-comment: #8b949e;
+  --code-keyword: #ff7b72;
+  --code-string: #a5d6ff;
+  --code-number: #79c0ff;
+  --code-name: #d2a8ff;
+  --code-deleted: #ffa198;
+  --code-inserted: #7ee787;
+}

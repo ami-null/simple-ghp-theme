@@ -1,0 +1,15 @@
+@mixin code-light {
+  --code-comment: #57606a;
+  --code-keyword: #b3202c;
+  --code-string: #0a5a2c;
+  --code-number: #0550ae;
+  --code-name: #6f3cc0;
+}
+
+@mixin code-dark {
+  --code-comment: #9a9a9a;
+  --code-keyword: #ff8f87;
+  --code-string: #8fd19e;
+  --code-number: #8cc2ff;
+  --code-name: #cfabff;
+}

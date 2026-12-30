@@ -2,7 +2,7 @@
 
 This repo is AI generated, use with caution.
 
-A minimal Jekyll theme for course/lecture-note sites on GitHub Pages. No JS beyond a small vanilla script for the dark/light toggle, the mobile menu, and table-of-contents extraction — plus an optional math-rendering library you can turn on or off.
+A minimal Jekyll theme for course/lecture-note sites on GitHub Pages. No JS beyond a small vanilla script for the dark/light toggle, the mobile menu, and table-of-contents extraction (and code block line numbers and copy buttons, if you turn those on) — plus an optional math-rendering library you can turn on or off.
 
 ## Usage
 
@@ -62,6 +62,13 @@ math:
     "\\Var": "\\operatorname{Var}"
     "\\norm": "\\lVert #1 \\rVert"   # arguments work too
 
+syntax_highlighting:
+  enabled: true               # false leaves everything in this section out of the built CSS and JS
+  theme: default              # default | github | solarized; each has light and dark colors
+  wrap: false                 # true wraps long lines instead of scrolling sideways
+  line_numbers: false         # true numbers every code block
+  copy_button: false          # true adds a copy button to every code block
+
 footer_links:                 # first footer, up to as many columns as you list — designed for three
   - title: Course
     links:
@@ -80,6 +87,18 @@ copyright: "&copy; 2026 Your Name. All rights reserved."   # second footer; omit
 - **Mobile**: below 700px the topbar keeps the site title and the theme toggle visible, and collapses `nav_links` behind a hamburger button that expands the topbar downward. If `nav_links` is empty, the hamburger never renders.
 - **Inline math**: write it as `$$...$$` inside a paragraph, and put display equations on their own lines between `$$` markers with a blank line around them. Jekyll's Markdown processor (kramdown) knows `$$` is math but treats `$...$` as ordinary text, so `$P(A|B)$` can turn into a table and `$\{x\}$` loses its braces. `$...$` still works for simple expressions; set `math.single_dollar: false` to turn it off. Inside `$$...$$`, use `\mid` or `\vert` instead of a bare `|`.
 - **Table of contents**: entries are pulled from `h2`/`h3` elements in the page content at load time (a small script in `assets/js/theme.js`), including a scroll-based highlight of the current section. No config needed per page — it just reads what's on the page. With `position: left` or `right`, the TOC sits in a grid gutter column beside the centered content column (`position: sticky`, so it starts wherever it naturally falls below your header/description and then sticks while scrolling) rather than sharing a container with the content, so the content column stays centered the same way with or without a TOC. At 1150px viewport width and below there's no room for that gutter, so it falls back to a static block right below the description — same spot `position: top` always uses.
+- **Code blocks**: leaving out `syntax_highlighting` gives the default colors and nothing else. With `enabled: false`, code keeps its box and font but has no colors, and the other options in the section do nothing.
+- **Line numbers**: with `line_numbers: true`, each block starts at 1. To start one block elsewhere, put `{: data-start="10"}` on the line right after it:
+
+  ````markdown
+  ```python
+  x = 1
+  ```
+  {: data-start="10"}
+  ````
+
+  That doesn't work on Jekyll's `highlight` tag. Put the tag inside `<div data-start="10" markdown="1">` instead, with a blank line on each side of it. Numbers are never included when code is copied.
+- **Code color sets**: each is a file in `_includes/css/syntax/`. To use your own, copy one into the same folder in your site under a new name, change the colors, and set `theme` to that name. A name with no matching file stops the build with an error. `solarized` uses the original palette, whose comments are faint.
 - **Topbar**: a plain full-width bar, sticky by default. `header.sticky: false` makes it scroll away with the page instead of staying pinned.
 - **Dark mode**: respects the visitor's OS preference on first visit, remembers an explicit toggle in `localStorage` after that. Colors are deliberately not pure black/white — see `_includes/css/variables.scss` to adjust.
 - **Fonts**: with `font.name` set, the theme loads it from Google Fonts and applies it via a CSS variable; without it, `--font-family` falls back to the system font stack, so nothing needs to be re-declared per site.
@@ -97,6 +116,7 @@ uses the demo `_config.yml` and `index.md` in this repo. They're for previewing 
 ```
 _layouts/       default.html (the real implementation), page.html and home.html (thin wrappers)
 _includes/      head, header, site-description, footer-links, footer-copyright, math, link-url
+_includes/js/   code-blocks (line numbers and copy button, added to theme.js when turned on)
 _includes/css/  variables, base, syntax, header, site-description, toc, footer (included by assets/main.scss, which works with old and new Sass)
 assets/         main.scss (compiles to main.css) and js/theme.js
 ```

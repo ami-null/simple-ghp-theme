@@ -38,6 +38,13 @@ math:
     "\\Var": "\\operatorname{Var}"
     "\\Cov": "\\operatorname{Cov}"
 
+syntax_highlighting:
+  enabled: true
+  theme: default    # default | github | solarized
+  wrap: false
+  line_numbers: true
+  copy_button: true
+
 footer_links:
   - title: Course
     links:

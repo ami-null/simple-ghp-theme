@@ -4,6 +4,12 @@ Newest first. Times are local (UTC+06:00).
 
 <!-- entries -->
 
+## 2026-12-31 03:31:17 +0600
+
+**Add syntax highlighting options**
+
+New syntax_highlighting section with enabled, theme (default, github or solarized), wrap, line_numbers and copy_button. enabled: false leaves the highlighting styles out of the built CSS. With line numbers on, `{: data-start="10"}` after a code block sets its first number. Sites that don't add the section look the same as before.
+
 ## 2026-12-31 03:19:57 +0600
 
 **Remove the floating header**

@@ -1,29 +1,24 @@
-/* Colors for the classes Jekyll's highlighter (Rouge) adds to code blocks. */
-:root {
-  --code-comment: #57606a;
-  --code-keyword: #b3202c;
-  --code-string: #0a5a2c;
-  --code-number: #0550ae;
-  --code-name: #6f3cc0;
-}
+{%- comment -%}
+  Everything under syntax_highlighting in _config.yml. Only the parts a site
+  turns on reach the built CSS. The colors come from css/syntax/<theme>.scss.
+{%- endcomment -%}
+{%- assign code_theme = site.syntax_highlighting.theme | default: 'default' -%}
+{% include css/syntax/{{ code_theme }}.scss %}
 
-[data-theme="dark"] {
-  --code-comment: #9a9a9a;
-  --code-keyword: #ff8f87;
-  --code-string: #8fd19e;
-  --code-number: #8cc2ff;
-  --code-name: #cfabff;
-}
+/* Colors for the classes Jekyll's highlighter (Rouge) adds to code blocks. */
+:root { @include code-light; }
+
+[data-theme="dark"] { @include code-dark; }
 
 /* Same no-JS fallback as in variables.scss. */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]):not([data-theme="dark"]) {
-    --code-comment: #9a9a9a;
-    --code-keyword: #ff8f87;
-    --code-string: #8fd19e;
-    --code-number: #8cc2ff;
-    --code-name: #cfabff;
-  }
+  :root:not([data-theme="light"]):not([data-theme="dark"]) { @include code-dark; }
+}
+
+/* A color set can bring its own background and text color. */
+pre {
+  background: var(--code-bg, var(--bg-alt));
+  color: var(--code-text, inherit);
 }
 
 .highlight {
@@ -32,8 +27,59 @@
   .s, .sa, .sb, .sc, .dl, .sd, .s1, .s2, .se, .sh, .si, .sx, .sr, .ss { color: var(--code-string); }
   .m, .mb, .mf, .mh, .mi, .il, .mo, .mx { color: var(--code-number); }
   .na, .nb, .bp, .nc, .nd, .ne, .nf, .fm, .nt { color: var(--code-name); }
-  .gd { color: var(--code-keyword); }
-  .gi { color: var(--code-string); }
+  .gd { color: var(--code-deleted, var(--code-keyword)); }
+  .gi { color: var(--code-inserted, var(--code-string)); }
   .ge { font-style: italic; }
   .gs, .gh, .gu { font-weight: 600; }
 }
+{%- if site.syntax_highlighting.wrap %}
+
+/* Wrap long lines. Tables made by Jekyll's own `linenos` keep scrolling, so
+   their numbers stay level with the code. */
+pre { white-space: pre-wrap; overflow-wrap: break-word; }
+table pre { white-space: pre; }
+{%- endif %}
+{%- if site.syntax_highlighting.line_numbers %}
+
+/* js/code-blocks.js wraps each line in .code-line and sets the counter's start
+   and --code-digits. As generated content, the numbers are never copied. */
+.code-line {
+  display: block;
+  position: relative;
+  padding-left: calc(var(--code-digits) + 1.5em);
+  counter-increment: code-line;
+}
+.code-line::before {
+  content: counter(code-line);
+  position: absolute;
+  left: 0;
+  width: var(--code-digits);
+  text-align: right;
+  color: var(--code-comment);
+}
+{%- endif %}
+{%- if site.syntax_highlighting.copy_button %}
+
+/* js/code-blocks.js puts each block in .code-block, so the button stays in the
+   corner while the code scrolls sideways. */
+.code-block { position: relative; }
+.code-copy {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  padding: 3px 8px;
+  font: 0.75rem/1.4 var(--font-family);
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+  opacity: 0;
+}
+.code-copy:hover { color: var(--accent); }
+.code-block:hover .code-copy,
+.code-copy:focus { opacity: 1; }
+@media (hover: none) {
+  .code-copy { opacity: 1; }
+}
+{%- endif %}

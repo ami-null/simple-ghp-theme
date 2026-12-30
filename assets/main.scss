@@ -2,7 +2,7 @@
 ---
 {% include css/variables.scss %}
 {% include css/base.scss %}
-{% include css/syntax.scss %}
+{% unless site.syntax_highlighting.enabled == false %}{% include css/syntax.scss %}{% endunless %}
 {% include css/header.scss %}
 {% include css/site-description.scss %}
 {% include css/toc.scss %}
