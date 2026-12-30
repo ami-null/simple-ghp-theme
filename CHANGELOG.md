@@ -4,6 +4,12 @@ Newest first. Times are local (UTC+06:00).
 
 <!-- entries -->
 
+## 2026-12-31 02:49:13 +0600
+
+**Use each page's own meta description**
+
+Pages with a description in their front matter now use it. Other pages still use the site description.
+
 ## 2026-12-31 02:49:12 +0600
 
 **Correct the sidebar cutoff in the README**

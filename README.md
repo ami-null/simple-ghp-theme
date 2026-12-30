@@ -18,6 +18,8 @@ This works with GitHub Pages' classic build — no custom Ruby plugins are used,
 
 Pages need `layout: page` (or `layout: home` for the site root) in front matter, or rely on GitHub Pages' auto-assigned default layout for files without one.
 
+Add `description:` to a page's front matter to give it its own search/preview description; otherwise the site-wide one is used.
+
 ## Config options
 
 All of these go inside your site's `_config.yml`, *not the theme's*.

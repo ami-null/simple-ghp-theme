@@ -2,8 +2,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if page.title %}{{ page.title | escape }} &middot; {% endif %}{{ site.title }}</title>
 
-{%- if site.description %}
-<meta name="description" content="{{ site.description | escape }}">
+{%- assign meta_description = page.description | default: site.description %}
+{%- if meta_description %}
+<meta name="description" content="{{ meta_description | strip_html | normalize_whitespace | escape }}">
 {%- endif %}
 
 {%- if site.favicon %}
