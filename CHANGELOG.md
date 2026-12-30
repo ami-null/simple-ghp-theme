@@ -4,6 +4,12 @@ Newest first. Times are local (UTC+06:00).
 
 <!-- entries -->
 
+## 2026-12-31 05:24:36 +0600
+
+**Align inside layout to both margins**
+
+With header.layout: inside, the links and theme toggle now end at the content's right edge, instead of following right after the title. The title still starts at the left edge. If the links need more room, the row grows past the right edge first, then the left. The other two layouts look the same as before.
+
 ## 2026-12-31 05:21:39 +0600
 
 **Settle on three topbar layouts**

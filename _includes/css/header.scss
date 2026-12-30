@@ -105,18 +105,21 @@
     justify-content: flex-start;
     padding: 0 24px; /* same as .page-content */
   }
-  .site-header__links { flex: 0 1 auto; }
-  {%- if site.nav_links.size == 0 or site.nav_links == nil %}
-  .site-header__links { display: none; }
-  {%- endif %}
-  .site-header__row::before { content: ""; flex: 1 1 0; }
 {%- if site.header.layout == 'outside' %}
 
   /* The title ends at the column's left edge and the links start at its right
      edge, with an empty spacer as wide as the column between them. The spacer
      gives up its width once the links run out of room on the right, so they
      then grow leftward. The title gives way last. */
-  .site-header__row::before { max-width: calc(var(--column-width) - 32px); /* less the gaps beside it */ }
+  .site-header__row::before {
+    content: "";
+    flex: 1 1 0;
+    max-width: calc(var(--column-width) - 32px); /* less the gaps beside it */
+  }
+  .site-header__links { flex: 0 1 auto; }
+  {%- if site.nav_links.size == 0 or site.nav_links == nil %}
+  .site-header__links { display: none; }
+  {%- endif %}
   .site-header__left {
     order: -1; /* before the spacer */
     flex: 10000 1 0;
@@ -126,12 +129,21 @@
   }
 {%- else %}
 
-  /* Everything starts at the text's left edge. An empty spacer fills the margin
-     before it, and shrinks once the links run out of room on the right. */
-  .site-header__row::before {
+  /* The title starts at the text's left edge, and the links and theme toggle end
+     at its right edge. Empty spacers fill the margins on both sides. Once the
+     links need more room, the right one shrinks first, then the left one. */
+  .site-header__row::before,
+  .site-header__row::after {
+    content: "";
+    flex: 1000000 1 0;
     max-width: calc(50% - var(--column-width) / 2 + 24px);
     margin-right: -16px; /* cancels the row's gap */
   }
+  .site-header__row::after {
+    flex-grow: 1000;
+    margin: 0 0 0 -16px;
+  }
+  .site-header__right { margin-right: -6px; } /* the toggle's padding, so its icon meets the edge */
   {%- if site.show_title == false %}
   .site-header__left { display: none; }
   {%- else %}
