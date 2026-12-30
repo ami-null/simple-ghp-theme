@@ -40,6 +40,7 @@ font:
   weights: [400, 600]      # optional; defaults to [400, 600]
 
 nav_links:                 # arbitrary links in the topbar; omit or leave empty for none
+                            # URLs starting with / get your baseurl added automatically (same for footer_links)
   - text: GitHub
     url: https://github.com/you/repo
   - text: Syllabus
@@ -91,7 +92,7 @@ uses the demo `_config.yml` and `index.md` in this repo. They're for previewing 
 
 ```
 _layouts/       default.html (the real implementation), page.html and home.html (thin wrappers)
-_includes/      head, header, site-description, footer-links, footer-copyright, math
+_includes/      head, header, site-description, footer-links, footer-copyright, math, link-url
 _sass/theme/    variables, base, header, site-description, toc, footer
 assets/         main.scss (compiles to main.css) and js/theme.js
 ```

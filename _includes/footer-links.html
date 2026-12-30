@@ -6,7 +6,7 @@
       {%- if column.title %}<h3 class="footer-links__title">{{ column.title }}</h3>{%- endif %}
       <ul class="footer-links__list">
         {%- for link in column.links %}
-        <li><a href="{{ link.url }}">{{ link.text }}</a></li>
+        <li><a href="{% include link-url.html url=link.url %}">{{ link.text }}</a></li>
         {%- endfor %}
       </ul>
     </div>

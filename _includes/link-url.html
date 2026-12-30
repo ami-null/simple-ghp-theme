@@ -1,0 +1,16 @@
+{%- comment -%}
+  Prints include.url. Site paths ("/syllabus/") get the baseurl prefix, so they
+  work on project sites. Full URLs, "//host" URLs, "#anchors" and paths that
+  already start with the baseurl are printed as they are.
+{%- endcomment -%}
+{%- assign url_start = include.url | slice: 0, 1 -%}
+{%- assign url_start_2 = include.url | slice: 0, 2 -%}
+{%- assign url_with_slash = include.url | append: '/' -%}
+{%- assign base_with_slash = site.baseurl | append: '/' -%}
+{%- assign base_length = base_with_slash | size -%}
+{%- assign url_prefix = url_with_slash | slice: 0, base_length -%}
+{%- if url_start != '/' or url_start_2 == '//' or url_prefix == base_with_slash -%}
+{{ include.url }}
+{%- else -%}
+{{ include.url | relative_url }}
+{%- endif -%}
