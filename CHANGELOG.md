@@ -6,6 +6,12 @@ Newest first. Times are local (UTC+06:00).
 
 ## 2026-12-31 02:49:08 +0600
 
+**Keep headings clear of the sticky header**
+
+Following a contents link no longer leaves the heading hidden behind the header. The offset matches the floating, flat and non-sticky header styles.
+
+## 2026-12-31 02:49:08 +0600
+
 **Fix mobile menu when the header is not sticky**
 
 With header.sticky: false, the menu opened below the visible screen. It now opens under the header.
