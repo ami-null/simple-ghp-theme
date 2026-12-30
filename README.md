@@ -98,6 +98,6 @@ uses the demo `_config.yml` and `index.md` in this repo. They're for previewing 
 ```
 _layouts/       default.html (the real implementation), page.html and home.html (thin wrappers)
 _includes/      head, header, site-description, footer-links, footer-copyright, math, link-url
-_sass/theme/    variables, base, header, site-description, toc, footer
+_sass/theme/    variables, base, syntax, header, site-description, toc, footer
 assets/         main.scss (compiles to main.css) and js/theme.js
 ```

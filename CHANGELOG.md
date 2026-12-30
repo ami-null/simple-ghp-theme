@@ -6,6 +6,12 @@ Newest first. Times are local (UTC+06:00).
 
 ## 2026-12-31 02:49:13 +0600
 
+**Add syntax colors to code blocks**
+
+Highlighted code now has colors for light and dark mode.
+
+## 2026-12-31 02:49:13 +0600
+
 **Use each page's own meta description**
 
 Pages with a description in their front matter now use it. Other pages still use the site description.

@@ -1,0 +1,39 @@
+/* Colors for the classes Jekyll's highlighter (Rouge) adds to code blocks. */
+:root {
+  --code-comment: #57606a;
+  --code-keyword: #b3202c;
+  --code-string: #0a5a2c;
+  --code-number: #0550ae;
+  --code-name: #6f3cc0;
+}
+
+[data-theme="dark"] {
+  --code-comment: #9a9a9a;
+  --code-keyword: #ff8f87;
+  --code-string: #8fd19e;
+  --code-number: #8cc2ff;
+  --code-name: #cfabff;
+}
+
+/* Same no-JS fallback as in _variables.scss. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) {
+    --code-comment: #9a9a9a;
+    --code-keyword: #ff8f87;
+    --code-string: #8fd19e;
+    --code-number: #8cc2ff;
+    --code-name: #cfabff;
+  }
+}
+
+.highlight {
+  .c, .ch, .cd, .cm, .cp, .cpf, .c1, .cs { color: var(--code-comment); font-style: italic; }
+  .k, .kc, .kd, .kn, .kp, .kr, .kt, .ow { color: var(--code-keyword); }
+  .s, .sa, .sb, .sc, .dl, .sd, .s1, .s2, .se, .sh, .si, .sx, .sr, .ss { color: var(--code-string); }
+  .m, .mb, .mf, .mh, .mi, .il, .mo, .mx { color: var(--code-number); }
+  .na, .nb, .bp, .nc, .nd, .ne, .nf, .fm, .nt { color: var(--code-name); }
+  .gd { color: var(--code-keyword); }
+  .gi { color: var(--code-string); }
+  .ge { font-style: italic; }
+  .gs, .gh, .gu { font-weight: 600; }
+}
