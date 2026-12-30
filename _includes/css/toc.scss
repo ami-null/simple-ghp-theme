@@ -35,9 +35,9 @@
 .toc--left,
 .toc--right {
   position: sticky;
-  /* Clears the floating sticky header (16px top offset + its height) with a gap. */
-  top: calc(16px + var(--header-height) + 18px);
-  max-height: calc(100vh - 16px - var(--header-height) - 34px);
+  /* Clears the sticky header with a gap. */
+  top: calc(var(--header-height) + 18px);
+  max-height: calc(100vh - var(--header-height) - 34px);
   overflow-y: auto;
   font-size: 0.9rem;
   width: var(--toc-width);

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{ site.lang | default: 'en' }}" class="{% if site.header.sticky == false %}header-static{% elsif site.header.floating == false %}header-flat{% else %}header-floating{% endif %}">
+<html lang="{{ site.lang | default: 'en' }}"{% if site.header.sticky == false %} class="header-static"{% endif %}>
 <head>
 {% include head.html %}
 </head>

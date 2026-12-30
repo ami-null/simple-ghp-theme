@@ -4,6 +4,12 @@ Newest first. Times are local (UTC+06:00).
 
 <!-- entries -->
 
+## 2026-12-31 03:19:57 +0600
+
+**Remove the floating header**
+
+The header is now always a plain full-width bar, and the header.floating setting is gone. Sites that still set it can delete the line; it has no effect. header.sticky works as before. The side contents list now sticks 16px higher, matching the plain header.
+
 ## 2026-12-31 02:54:45 +0600
 
 **Replace Sass imports with Jekyll includes**
