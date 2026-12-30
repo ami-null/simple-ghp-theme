@@ -6,6 +6,12 @@ Newest first. Times are local (UTC+06:00).
 
 ## 2026-12-31 02:49:10 +0600
 
+**Fix stale contents highlight**
+
+The highlight now follows scrolling in both directions, and the last section is highlighted at the bottom of the page. Nothing is highlighted above the first heading.
+
+## 2026-12-31 02:49:10 +0600
+
 **Stop long equations widening the page**
 
 Long display equations now scroll on their own, in both KaTeX and MathJax.

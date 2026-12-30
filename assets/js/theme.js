@@ -83,28 +83,39 @@
 
       tocNav.appendChild(list);
 
-      // Highlight the current section while scrolling.
+      // Highlight the current section: the last heading at or above a line just
+      // below the header, or the last heading once the page is fully scrolled.
       var links = tocNav.querySelectorAll("a");
-      if ("IntersectionObserver" in window && links.length) {
-        var linkByHeadingId = {};
-        links.forEach(function (a) {
-          linkByHeadingId[a.getAttribute("href").slice(1)] = a;
+      var activeIndex = -1;
+      var ticking = false;
+
+      var updateActive = function () {
+        ticking = false;
+        var root = document.documentElement;
+        var line = (parseFloat(getComputedStyle(root).scrollPaddingTop) || 0) + 8;
+        var index = -1;
+        headings.forEach(function (h, i) {
+          if (h.getBoundingClientRect().top <= line) index = i;
         });
+        if (window.pageYOffset > 0 && window.pageYOffset + window.innerHeight >= root.scrollHeight - 2) {
+          index = headings.length - 1;
+        }
+        if (index === activeIndex) return;
+        if (activeIndex >= 0) links[activeIndex].classList.remove("is-active");
+        if (index >= 0) links[index].classList.add("is-active");
+        activeIndex = index;
+      };
 
-        var observer = new IntersectionObserver(
-          function (entries) {
-            entries.forEach(function (entry) {
-              var link = linkByHeadingId[entry.target.id];
-              if (!link || !entry.isIntersecting) return;
-              links.forEach(function (a) { a.classList.remove("is-active"); });
-              link.classList.add("is-active");
-            });
-          },
-          { rootMargin: "0px 0px -70% 0px" }
-        );
+      var requestUpdate = function () {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(updateActive);
+      };
 
-        headings.forEach(function (h) { observer.observe(h); });
-      }
+      window.addEventListener("scroll", requestUpdate, { passive: true });
+      window.addEventListener("resize", requestUpdate);
+      window.addEventListener("load", requestUpdate);
+      requestUpdate();
     }
   }
 })();
