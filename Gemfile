@@ -7,3 +7,4 @@ source "https://rubygems.org"
 # its output can differ slightly. That gem doesn't run on Ruby 4 as is.
 gem "jekyll", "~> 4.4"
 gem "webrick"
+gem "bigdecimal" # no longer a default gem since Ruby 3.4; Jekyll 4.4 needs it

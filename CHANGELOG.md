@@ -4,6 +4,12 @@ Newest first. Times are local (UTC+06:00).
 
 <!-- entries -->
 
+## 2027-01-01 04:25:17 +0600
+
+**Fix local preview on Ruby 3.4 and later**
+
+Added the bigdecimal gem to the Gemfile, so bundle exec jekyll serve works again. Ruby no longer includes it by default since 3.4. This only affects previewing the theme locally, not sites that use it.
+
 ## 2027-01-01 04:16:21 +0600
 
 **Add centered and full-width tables**
