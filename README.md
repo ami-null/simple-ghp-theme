@@ -113,6 +113,28 @@ copyright: "&copy; 2026 Your Name. All rights reserved."   # second footer; omit
 - **Topbar layout**: `header.layout` sets where the site title (a link to your home page), the links and the theme toggle go. `inside`, the default, and `outside` follow the content column, including `max_width`. `full` uses the full width of the screen and ignores the content's margins. With `inside` and `outside`, once the links need more room, the row grows to the right, up to the edge of the screen, and then to the left. With `outside` on screens without much room beside the content, the title starts at the left edge and the links end at the right. At 700px and below all three look the same, with the links in the hamburger menu and the theme toggle always visible.
 - **Sticky links**: at 700px and below, a link with `sticky: true` stays visible in a row just under the site title, or in the title's place with `show_title: false`, instead of going into the hamburger menu. Wider screens look the same with or without it. The row is a single line that scrolls sideways if it's too long, so it suits one to three short links. If every link is sticky, there is no hamburger button.
 - **Dark mode**: respects the visitor's OS preference on first visit, remembers an explicit toggle in `localStorage` after that. Colors are deliberately not pure black/white — see `_includes/css/variables.scss` to adjust.
+- **Tables**: by default a table sits at the left and is as wide as its text. To change one table, put a class on the line right after it, with no blank line between:
+
+  ```markdown
+  | Lecture | Slides |
+  |---------|--------|
+  | 1       | PDF    |
+  {: .table-center}
+  ```
+
+  `{: .table-center}` puts the table in the middle, and `{: .table-full}` stretches its columns to the full width of the text. A table too wide for the screen still scrolls sideways.
+
+  GitHub's own view of a file, such as a readme, shows the `{: ...}` line as text. To avoid that, put the table inside a `div` instead, with a blank line on each side of it:
+
+  ```markdown
+  <div class="table-center" markdown="1">
+
+  | Lecture | Slides |
+  |---------|--------|
+  | 1       | PDF    |
+
+  </div>
+  ```
 - **Printing**: pages always print in light colors, without the topbar, contents list and footer links. Long code lines and wide tables wrap instead of being cut off.
 - **Fonts**: with `font.name` set, the theme loads it from Google Fonts and applies it via a CSS variable; without it, `--font-family` falls back to the system font stack, so nothing needs to be re-declared per site.
 

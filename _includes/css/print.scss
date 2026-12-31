@@ -18,6 +18,7 @@
   }
   table pre { white-space: pre; border: none; }
   table { display: table; overflow: visible; }
+  .table-scroll { overflow: visible; }
   td { overflow-wrap: anywhere; }
   .katex-display,
   mjx-container[display="true"] { overflow: visible; }

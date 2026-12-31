@@ -60,6 +60,28 @@ th, td {
 }
 th { background: var(--bg-alt); }
 
+/* The two classes below go on a table or on a div around it (see README.md).
+   table-center: as wide as its text, in the middle. */
+table.table-center,
+.table-center > table {
+  width: fit-content;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* table-full: columns stretch to fill the content's width.
+   That needs a real `display: table`, which can't scroll by itself, so theme.js
+   puts the table in a scrolling box. Without JS it looks like other tables. */
+.table-scroll {
+  overflow-x: auto;
+  margin: 0 0 1.2em;
+}
+.table-scroll > table {
+  display: table;
+  margin: 0;
+}
+
 /* Long display equations scroll on their own instead of widening the page. */
 .katex-display,
 mjx-container[display="true"] {

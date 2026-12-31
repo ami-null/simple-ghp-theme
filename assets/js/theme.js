@@ -42,6 +42,14 @@
       if (e.key === "Escape") setNav(false);
     });
   }
+
+  // --- Full-width tables: scroll inside a box when too wide for the screen ---
+  document.querySelectorAll("table.table-full, .table-full > table").forEach(function (table) {
+    var box = document.createElement("div");
+    box.className = "table-scroll";
+    table.parentNode.insertBefore(box, table);
+    box.appendChild(table);
+  });
 {%- if site.toc.enabled %}
 
   // --- Table of contents: auto-extract from headings ---

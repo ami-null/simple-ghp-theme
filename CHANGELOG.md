@@ -4,6 +4,12 @@ Newest first. Times are local (UTC+06:00).
 
 <!-- entries -->
 
+## 2027-01-01 04:16:21 +0600
+
+**Add centered and full-width tables**
+
+The class table-center puts one table in the middle of the content, and table-full stretches its columns to the content's full width. Set it on the table itself or on a div around it, as shown in the README. Tables without either class look the same as before, and tables too wide for the screen still scroll sideways.
+
 ## 2026-12-31 05:30:30 +0600
 
 **Make inside the default topbar layout**
